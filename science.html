@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300..700;1,400..600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="crs.css" />
-<link rel="stylesheet" href="upgrade.css" />
+<link rel="stylesheet" href="upgrade.css?v=27" />
 </head>
 <body class="u-page">
 
@@ -110,7 +110,7 @@
       </div>
 
       <div class="story-u" style="align-items:start">
-        <div>
+        <div class="s3-follow">
           <p class="lead" style="margin-bottom:var(--s-6)">By reducing peripheral leverage, CRS Horseshoes allow the limb to adopt its most efficient state &mdash; a state of equilibrium.</p>
           <div class="body">
             <p>Many lameness cases &mdash; navicular, ringbone, soft tissue injuries, white line disease, coffin bone fractures &mdash; have a medial/lateral component that can&rsquo;t be addressed with a flat shoe. That accounts for the hopeless outlook for many lameness cases. Venogram studies show that hoof&thinsp;/&thinsp;pastern alignment is key to supporting blood perfusion. <strong>Equilibrium in the limb is a precondition to improved comfort.</strong></p>
@@ -146,59 +146,32 @@
         </div>
 
         <div>
-          <!-- Mechanism schematic — draws itself on scroll (Motion V2 .mech).
-               Fully drawn by default; the scroll choreography is progressive
-               enhancement. Labels use only [VERBATIM] concepts: composite,
-               M/L self-adjustment, peripheral leverage. -->
-          <figure class="mech" aria-label="Schematic of the CRS horseshoe: composite body, with both branches able to load independently across the medial/lateral plane">
-            <svg viewBox="0 0 560 600" role="img" aria-hidden="true">
-              <!-- toe callout -->
-              <g class="m-note">
-                <text x="280" y="34" text-anchor="middle">Composite body</text>
-                <text x="280" y="54" text-anchor="middle" class="m-sub">reduces peripheral leverage</text>
-                <line class="m-lead" x1="280" y1="64" x2="280" y2="96"/>
-              </g>
-              <!-- shoe body: one continuous closed path, drawn on scroll -->
-              <path class="m-shoe" pathLength="1" d="M 168 478
-                C 106 360 94 248 150 162
-                C 198 88 362 88 410 162
-                C 466 248 454 360 392 478
-                L 330 466
-                C 372 364 382 266 346 206
-                C 314 152 246 152 214 206
-                C 178 266 188 364 230 466 Z"/>
-              <!-- nail holes -->
-              <g class="m-holes">
-                <circle cx="172" cy="265" r="6"/><circle cx="179" cy="320" r="6"/>
-                <circle cx="190" cy="375" r="6"/><circle cx="205" cy="428" r="6"/>
-                <circle cx="388" cy="265" r="6"/><circle cx="381" cy="320" r="6"/>
-                <circle cx="370" cy="375" r="6"/><circle cx="355" cy="428" r="6"/>
-              </g>
-              <!-- medial/lateral axis -->
-              <g class="m-axis-g">
-                <line class="m-axis" x1="58" y1="310" x2="502" y2="310"/>
-                <text class="m-axis-label" x="58" y="294">Medial</text>
-                <text class="m-axis-label" x="502" y="294" text-anchor="end">Lateral</text>
-              </g>
-              <!-- independent flex arrows at each branch -->
-              <g class="m-flex-g">
-                <path class="m-flex" d="M 118 432 L 118 482"/>
-                <path class="m-arrow" d="M 118 420 L 111 432 L 125 432 Z"/>
-                <path class="m-arrow" d="M 118 494 L 111 482 L 125 482 Z"/>
-                <path class="m-flex" d="M 442 432 L 442 482"/>
-                <path class="m-arrow" d="M 442 420 L 435 432 L 449 432 Z"/>
-                <path class="m-arrow" d="M 442 494 L 435 482 L 449 482 Z"/>
-              </g>
-              <!-- heel callout -->
-              <g class="m-note">
-                <line class="m-lead" x1="230" y1="540" x2="208" y2="496"/>
-                <line class="m-lead" x1="330" y1="540" x2="352" y2="496"/>
-                <text x="280" y="566" text-anchor="middle">M/L self-adjustment</text>
-                <text x="280" y="586" text-anchor="middle" class="m-sub">each branch loads independently, instead of locking the foot flat</text>
-              </g>
-            </svg>
-            <figcaption class="mech-cap">Schematic for illustration.</figcaption>
-          </figure>
+          <!-- 3D shoe, rendered by scripts/render-shoe.py -->
+          <figure class="shoe3d">
+        <div class="turn" data-turn>
+          <div class="turn-pin">
+            <div class="turn-stage">
+              <canvas role="img" aria-label="The CRS horseshoe turning in 3D: first the bottom, divided 50/50, then spinning to show every side, then rocking on its rounded bottom"></canvas>
+              <div class="turn-marks" aria-hidden="true"><i></i><b>50%</b><b>50%</b></div>
+            </div>
+            <div class="turn-caps">
+              <p class="s3-cap"><strong>Divided 50/50</strong><span>The bottom of the shoe</span></p>
+              <p class="s3-cap"><strong>Rounded on the bottom</strong><span>M/L self-adjustment reduces peripheral leverage.</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="s3-view">
+          <div class="s3-stage">
+            <img src="assets/shoe-below.webp" width="1600" height="1440" alt="3D drawing of the CRS horseshoe from below, with a center line dividing it 50/50">
+            <span class="s3-line" aria-hidden="true"></span><span class="s3-half s3-l" aria-hidden="true">50%</span><span class="s3-half s3-r" aria-hidden="true">50%</span>
+          </div>
+          <p class="s3-cap"><strong>Divided 50/50</strong><span>The bottom of the shoe, heel toward you</span></p>
+        </div>
+        <div class="s3-view">
+          <div class="s3-ground"><img src="assets/shoe-behind.webp" width="1600" height="282" alt="3D drawing of the CRS horseshoe from behind: flat on top, rounded where it meets the ground"></div>
+          <p class="s3-cap"><strong>Rounded on the bottom</strong><span>Seen from behind. M/L self-adjustment reduces peripheral leverage.</span></p>
+        </div>
+      </figure>
 
           <!-- Real outside citation — pulled from the live site (science page
                links this PDF today). Epona link from Taylor, 10 Nov. -->
@@ -242,7 +215,7 @@
       <div class="foot-brand">
         <div class="brand">CRS <span>HORSESHOES</span></div>
         <p class="foot-tag">A second chance for horses.</p>
-        <p style="font-size:.85rem;color:rgba(255,255,255,.5)">Patented &middot; US&nbsp;11,026,413 &middot; Granted 2020</p>
+        <p style="font-size:.85rem;color:rgba(255,255,255,.5)">Patented &middot; US&nbsp;11,026,413 &middot; Granted 2021</p>
       </div>
       <div class="foot-col">
         <div class="foot-h">Reach us</div>
@@ -276,7 +249,7 @@
   <a class="mb-shop" href="home.html#buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Shop</a>
 </div>
 
-<script src="crs.js"></script>
+<script src="crs.js?v=27"></script>
 
 <script src="https://advisor-studio.vercel.app/w.js" data-studio-token="435cb6a88ad04791afb8bc0f98a36fa660d15ae39a9a4187962e9f6f00f03102" defer></script>
 </body>

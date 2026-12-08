@@ -787,3 +787,47 @@ main>section:is(.g-ivory,.g-cream,.g-cream-light)+section:is(.g-ivory,.g-cream,.
 
 /* ── Round 21: "up against" pattern lighter, longer top-down fade ── */
 main>section#help.tx-sweep::before{--tx-o:.06;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 30%,rgba(0,0,0,.25) 65%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 30%,rgba(0,0,0,.25) 65%,transparent 100%)}
+
+/* ============================================================
+   SHOE 3D: rendered shoe, Home + Science (scripts/render-shoe.py)
+   ============================================================ */
+.shoe3d{margin:0;display:grid;gap:var(--s-12)}
+.shoe3d img{display:block;width:100%;height:auto}
+.s3-wide{max-width:1080px;margin:var(--s-8) auto 0}
+.s3-stage{position:relative}
+.s3-line{position:absolute;left:50%;top:9%;bottom:13%;border-left:2px dashed var(--color-primary);transform:translateX(-1px)}
+.s3-half{position:absolute;top:60%;transform:translate(-50%,-50%);font-weight:600;font-size:clamp(1.25rem,2.2vw,1.75rem);color:#3d240b}
+.s3-l{left:37.5%}.s3-r{left:62.5%}
+.s3-ground{border-bottom:3px solid var(--color-text);padding:14% 7% 0}
+.s3-cap{text-align:center;margin:var(--s-4) auto 0;line-height:1.45}
+.s3-cap strong{display:block;font-size:1.15rem}
+.s3-cap span{color:#5a5148;font-size:1rem}
+@media (min-width:900px){.s3-wide{grid-template-columns:1fr 1fr;align-items:center;gap:var(--s-16)}}
+@media (prefers-reduced-motion:no-preference){
+  /* true roll: arc radius is 90.4% of the image width, so 4deg travels 6.3% */
+  .s3-ground img{transform-origin:50% -413%;animation:s3-roll 7s ease-in-out infinite}
+}
+@keyframes s3-roll{0%,50%,100%{transform:none}25%{transform:translateX(6.3%) rotate(4deg)}75%{transform:translateX(-6.3%) rotate(-4deg)}}
+/* Science: the text travels down beside the shoe, then rests at the end of the section */
+@media (min-width:900px) and (min-height:700px){.s3-follow{position:sticky;top:96px}}
+
+/* TURN: the shoe turns as you scroll. crs.js adds .is-turn; without it (no JS,
+   reduced motion, data saver, ?state=final) the two still pictures show instead. */
+.turn{display:none}
+.shoe3d.is-turn{display:block;max-width:none}
+.shoe3d.is-turn .s3-view{display:none}
+.shoe3d.is-turn .turn{display:block;height:440vh}
+.turn-pin{position:sticky;top:84px;height:calc(100vh - 100px);height:calc(100svh - 100px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.turn-stage{position:relative;width:min(100%,720px,calc(100vh - 220px));width:min(100%,720px,calc(100svh - 220px));aspect-ratio:1}
+.turn-stage canvas{display:block;width:100%;height:100%}
+.turn-marks i{position:absolute;left:50%;top:9%;height:78%;border-left:2px dashed var(--color-primary);transform:translateX(-1px)}
+.turn-marks b{position:absolute;top:67%;left:40%;transform:translate(-50%,-50%);font-weight:600;font-size:clamp(1.15rem,2.2vw,1.75rem);color:#3d240b}
+.turn-marks b+b{left:60%}
+.turn-caps{display:grid;width:100%}
+.turn-caps .s3-cap{grid-area:1/1;margin-top:0}
+.turn-caps .s3-cap+.s3-cap{opacity:0;transform:translateY(clamp(-110px,-9vw,-48px))}
+@media (max-width:899px){
+  .shoe3d.is-turn .turn{height:360vh;height:360svh}
+  .turn-pin{top:74px;height:calc(100vh - 134px);height:calc(100svh - 134px)}
+  .turn-stage{width:min(100%,560px,calc(100vh - 250px));width:min(100%,560px,calc(100svh - 250px))}
+}
